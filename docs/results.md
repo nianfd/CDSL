@@ -58,7 +58,7 @@ The two columns below use only unequal sample powers with six low-noise samples 
 
 The two-power main grid has a wide separation in power. CDSL identifies all 12 lower-power observations with no extras in 2,000 of 2,000 trials for equal feature variances and in 1,997 of 2,000 for unequal variances. A separate ranking check at 50 dimensions recovers the complete group 899 times in 900, compared with 647 for raw energy. At ratio 100.67 both statistics place all twelve quieter observations first in all 100 trials. Total energy selects exactly those rows in 52 trials, keeps 11 rows in four and retains the full graph in 44. Residual scores give the correct split every time. Mean CE is 20.59% for total energy and 10.41% for residuals. This comparison separates ordering from detecting the size of the quieter group. The full partition is scored on every observation.
 
-[Control means](../tables/simulation_controls.csv) · [Selection frequencies](../tables/reference_checks.csv) · [Ranking experiment](../tables/initialization.csv) · [Gap sensitivity](../results/ablation.csv) · [Profile errors](../tables/profile_errors.csv) · [ALPCAHUS cutoff sensitivity](../tables/cutoff_paired.csv)
+[Residual correction and assignment](transfer.md) · [Control means](../tables/simulation_controls.csv) · [Selection frequencies](../tables/reference_checks.csv) · [Ranking experiment](../tables/initialization.csv) · [Gap sensitivity](../results/ablation.csv) · [Profile errors](../tables/profile_errors.csv) · [ALPCAHUS cutoff sensitivity](../tables/cutoff_paired.csv)
 
 ### Same inputs at the graph step
 
@@ -100,6 +100,10 @@ The quasar sets contain the same 400 objects from each class under each centerin
 The primary scene result uses one unlabeled training mean. Held-out CE uses the label permutation learned from the training pixels. On the full scene CDSL reduces CE on ten of ten splits. Mean intersection over union is 18.61% for CDSL and 19.49% for ALPCAHUS across the 16 foreground classes. The class-centered array uses labels during preprocessing and is a separate benchmark control.
 
 [All measured methods](../tables/field_methods.csv) · [Paired counts](../tables/field_pairs.csv) · [Scaling with and without common-direction attenuation](../tables/metric_interaction.csv) · [Class contributions to CE](../tables/pines_difference.csv) · [IoU conventions](../tables/pines_iou_means.csv)
+
+### Out-of-sample assignment
+
+At a fixed LR-ALPCAH refit, changing the partition lowers mean CE from 23.35% to 14.73% on the 400 centered quasar queries and from 65.07% to 61.78% on held-out Indian Pines pixels. Nyström extension gives 10.24% and 61.57%. [Query construction and paired scores](transfer.md) · [Table 3(a)](../tables/quasar_transfer.csv) · [Table 3(b)](../tables/pines_transfer.csv)
 
 ### Quality-stratified draws
 

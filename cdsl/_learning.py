@@ -281,7 +281,7 @@ class Prior:
     def decode(self, y, M, variant="full"):
         """Predict full signals from readings y (n, m) and sensor M (m, p).
 
-        Here y and M denote z and P in Eqs. (38)-(39). Use 'one_power' for
+        Here y and M denote z and P in Eqs. (39)-(40). Use 'one_power' for
         the pooled-powers comparison in Table 5 and pool_classes().decode(y, M)
         for its pooled-classes comparison. 'flat' sets the feature profile
         to one and 'both' combines 'flat' and 'one_power'. The legacy name

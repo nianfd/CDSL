@@ -29,13 +29,16 @@ Start at [`cdsl.fit`](../cdsl/model.py). The numerical routines below are in [`c
 | Paper | Where to look | Role |
 |:---|:---|:---|
 | (17)–(24) | [`contrasts.py`](../experiments/contrasts.py), [`test_identities.py`](../tests/test_identities.py) | Directional moments and contrast attenuation for pairs and projections. |
-| (25)–(27) | [Angular identities](../tests/test_identities.py), [edge diagnostics](../experiments/edge_diagnostic.py) | The bounds for learned edges, the anisotropic expansion and the absolute kernel concern interpretation. Actual edge weights use (9)–(10). |
-| (28)–(31) | [Block diagnostics](../experiments/score_checks.py), [quadratic-form tests](../tests/test_cdsl.py) | Diagonal correction, leverage, weighting and residual signal leakage. |
-| (32)–(34) | [`allocation.py`](../experiments/allocation.py), [`reference_checks.py`](../experiments/reference_checks.py) | Pair contrast at fixed size and the distortion needed to change membership. |
-| (35)–(36) | [`edge_diagnostic.py`](../experiments/edge_diagnostic.py), [`test_graph.py`](../tests/test_graph.py) | Subspace alignment and the certificate for the actual rounding. These diagnostics use labels after fitting. |
-| (37) | [`binary_errors`](../experiments/landscape.py), [`match`](../experiments/spectra.py) | Evaluate both label permutations for two classes or use the Hungarian assignment for general $K$. |
-| (38)–(39) | `Prior.decode`, [`compression.py`](../experiments/compression.py), [`check_prediction.py`](../tools/check_prediction.py) | Conditional signal mean given a new measurement vector. The independent solver whitens the noise and works in latent coordinates. |
-| (40) | Appendix, [selection checks](selection.md) | A high-probability bound on score deviation. Computing the bound is not a step in `fit`. |
+| (25) | [Transformed Gram matrix](../tests/test_analysis.py), [implementation check](../tests/test_interface.py) | Evaluate the fitted inner products from the untransformed Gram matrix. The two-scaling identity includes the change in the fitted transform. |
+| (26)–(27) | [Class weights and spectral gap](../tests/test_analysis.py) | In Theorem 2, nodes in a class send equal total weight to each class in a comparison graph. Its edges may vary individually. The graph in [Algorithm 1](method.md) is computed without class labels. |
+| (28)–(29) | [Graph diagnostic](../experiments/edge_diagnostic.py), [rounding tests](../tests/test_graph.py) | Proposition 1 uses the observed eigengap, class weights and within-cluster scatter to check the returned labels after fitting. |
+| (30)–(33) | [Block diagnostics](../experiments/score_checks.py), [quadratic forms](../tests/test_cdsl.py) | Score weights, diagonal correction, leverage and residual signal leakage. |
+| (34) | [Block risk identity](../tests/test_analysis.py) | The difference in profile risks before normalization separates into a squared mixing bias and a sampling term. |
+| (35) | [Reference checks](../experiments/reference_checks.py), [stored comparisons](../analysis/score_stability.csv) | Theorem 3 gives the sharp stability radius for a change in scores at fixed feature scales. |
+| (36)–(37) | [Threshold identities](../tests/test_analysis.py), [matched variance estimates](../tables/residual_pairs.csv) | Theorem 4 isolates the effect of feature scaling at equal scores. Table 2 independently measures the change in clustering error with the reference set held fixed. |
+| (38) | [`binary_errors`](../experiments/landscape.py), [`match`](../experiments/spectra.py) | Minimize the error over the two permutations for two classes or use the Hungarian algorithm for general $K$. |
+| (39)–(40) | `Prior.decode`, [`compression.py`](../experiments/compression.py), [`check_prediction.py`](../tools/check_prediction.py) | Compute the conditional mean given a measurement vector. The independent solver whitens the noise and works in latent coordinates. |
+| (41) | Appendix B, [selection checks](selection.md) | Gaussian deviation bound for scores, conditional on each fitted residual projector. |
 
 ## Two recovery controls
 

@@ -52,13 +52,15 @@ Drop the competing-gap term if only one candidate exists. With no eligible gap t
 
 ### Checking the returned reference labels
 
-The paper relates the weight crossing between true classes to the fitted spectral subspace and then to the actual partition. This is an evaluation calculation. Training never sees this quantity. For two classes let $L_W$ be the graph Laplacian, $\zeta_2,\zeta_3$ its second and third eigenvalues, and $\omega$ the mean cross-class edge weight, averaged equally over the two classes. With $\zeta_3>\zeta_2$, the [two-class check](../experiments/edge_diagnostic.py) uses the clipped complement of $\delta_W$ in Eq. (35)
+Theorem 2 links the scaled reference directions to the fitted affinities and spectral embedding. In a comparison graph, all references in a given class send the same total weight to each target class. Individual edge weights can differ. The class indicators span the leading eigenspace if the gap in Eq. (26) is positive. Equation (27) bounds the change in this space after graph optimization. [The algebra checks](../tests/test_analysis.py) include unequal edges and both regimes of the two-level affinity formula.
+
+The graph diagnostic in Section 5.2 uses Proposition 1 and the measured eigengap. It uses class labels only after fitting. For two classes let $L_W$ be the graph Laplacian, $\zeta_2,\zeta_3$ its second and third eigenvalues, and $\omega$ the mean cross-class edge weight, averaged equally over the two classes. With $\zeta_3>\zeta_2$, the [two-class check](../experiments/edge_diagnostic.py) uses the clipped complement of $\delta_W$ in Eq. (28)
 
 $$
 \left[1-\delta_W\right]_+=\left[\frac{\zeta_3-2\omega}{\zeta_3-\zeta_2}\right]_+ .
 $$
 
-For a gap of at most $10^{-8}$ the code sets the clipped complement to zero and gives no certificate. Write $\mathcal R_{\mathrm{km}}$ for the Frobenius norm of the row-normalized embedding after subtracting each fitted cluster mean. For $\delta_W<1$ and class counts between $\ell_{\min}$ and $\ell_{\max}$, Eq. (36) guarantees exact labels if
+For a gap of at most $10^{-8}$ the diagnostic returns zero for the clipped complement. We use $\mathcal R_{\mathrm{km}}$ for the Frobenius norm of the row-normalized embedding after subtracting each fitted cluster mean. For $\delta_W<1$ and class counts between $\ell_{\min}$ and $\ell_{\max}$, Eq. (29) guarantees exact labels if
 
 $$
 \mathcal R_{\mathrm{km}}+\sqrt{2\sqrt{\ell\,\ell_{\max}}(1-\sqrt{1-\delta_W})}
@@ -68,6 +70,29 @@ $$
 The check keeps a numerical margin of $10^{-8}$ and does not assume a globally optimal K-means solution. The paper gives the general case for $K$ classes. A failed inequality is inconclusive. The archive reports the number meeting the sufficient condition separately from the total number of exact partitions.
 
 Squaring the left side gives $B_W$. For $\delta_W<1$ and $B_W<\ell_{\min}$, the number of reference errors after label matching is at most $\ell_{\min} B_W/(2\ell_{\min}-B_W)$. This test also bounds errors when it cannot establish exact labels. See [the measured counts](../tables/reference_bound.csv) and the [integer checks](../tests/test_selection.py).
+
+### Cross-class edges in the fitted graph
+
+The structural comparison in Theorem 2 uses the fitted affinities. For the actual partitions, Section 5.2 uses the observed graph and the spectral gap in Proposition 1. Among the 3,086 partitions certified by Eqs. (28) and (29), 3,012 graphs contain positive weight between classes. The median cross-class weight over all 3,086 certified cases is 0.033.
+
+Run the following from the repository root to reproduce the counts from [the stored edge diagnostics](../results/edges.csv).
+
+```python
+import csv
+from statistics import median
+
+with open("results/edges.csv", encoding="utf-8-sig", newline="") as stream:
+    rows = [row for row in csv.DictReader(stream)
+            if row["method"] == "CDSL" and float(row["ratio"]) > 1]
+
+certified = [row for row in rows if int(row["certified"])]
+cross = [float(row["cross"]) for row in certified]
+assert len(rows) == 4000
+assert sum(float(row["error"]) == 0 for row in rows) == 3952
+assert len(certified) == 3086 and all(float(row["error"]) == 0 for row in certified)
+assert sum(weight > 0 for weight in cross) == 3012
+assert round(median(cross), 3) == 0.033
+```
 
 ## API
 
@@ -112,7 +137,7 @@ readings = X_new[:, coordinates]
 estimate = prior.decode(readings, P)
 ```
 
-The output has one row per test observation and one column per original feature. The prediction call uses only the readings, the sensor and the class model. In Eq. (39), $w_{kb}(z)$ is a posterior probability over class $k$ and noise group $b$ given a reading vector $z$. These weights sum to one across all class and noise pairs. The projection weights in Eq. (16) apply only during fitting. If the full data were centered, center the readings by the corresponding projected training mean before prediction and add the mean back to the output.
+The output has one row per test observation and one column per original feature. The prediction call uses only the readings, the sensor and the class model. In Eq. (40), $w_{kb}(z)$ is a posterior probability over class $k$ and noise group $b$ given a reading vector $z$. These weights sum to one across all class and noise pairs. The projection weights in Eq. (16) apply only during fitting. If the full data were centered, center the readings by the corresponding projected training mean before prediction and add the mean back to the output.
 
 For a completely simulated example use `python reproduce.py recover`. Table 5 uses the [original two-power grid](compression.md). In [Table 6](selection.md), all training sets enter the recovery comparison. With a full graph the software sorts the assigned residual powers into two nearly equal bins. The class factors use the within-class eigenvalues after subtraction of the mean fitted noise power. These empirical estimates affect prediction only. Graph membership and cluster labels remain fixed.
 

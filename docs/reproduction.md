@@ -17,7 +17,8 @@ The [summary script](../tools/paper_summary.py) computes mean errors from the in
 |---|---|---|
 | Table 1(a) | [Design](../results/landscape_cases.csv), [CDSL](../results/landscape.csv), [ALPCAHUS](../results/matched.csv) | Join the main runs by profile and seed. Use `ALP20` for the original input with cutoff 24 and 20 inner iterations. |
 | Table 1(b) | [Design](../results/landscape_cases.csv), [paired partitions](../results/preprocess.csv) | Pair `ALP_B1_24` with `CDSL` from this same file. Verify the input and representation hashes, reference indices and sample counts. Average each method over 100 trials before comparing settings. |
-| Fig. 4 and Table 3 | [Measured data](../results/spectra.csv) | Pair `ALP64` and `CDSL` on 50 quasar draws per preprocessing rule. Use `training_mean` and `scope=all` with `ALP` and `CDSL` on ten Indian Pines splits. |
+| Table 3(a) | [Quasar queries](../analysis/heldout_qso.csv) | [Rebuild paired test intervals](transfer.md#reproduction) from the 50 training draws and one test panel. |
+| Fig. 4 and Table 3(b) | [Measured data](../results/spectra.csv) | Pair `ALP64` and `CDSL` on 50 quasar draws per preprocessing rule. Use `training_mean` and `scope=all` with `ALP` and `CDSL` on ten Indian Pines splits. |
 | Table 5 | [Recovery trials](../results/compression.csv) | For each profile, sensor and budget, average the two full-signal losses over the same 2,000 fits. Divide the difference of the means by the pooled mean (`single_class`). |
 
 The two parts of Table 1 are evaluated within their respective runs. Both use the same 20 unequal-power designs per noise profile. For each trial the clustering error is 100 times the number of wrong assignments divided by the sample count. The reported gain is the difference **before rounding**. For example, the centered quasar comparison uses 8,505 and 3,234 mistakes across 50 draws of 800 spectra. Their difference is 13.1775 percentage points, reported as 13.18.
