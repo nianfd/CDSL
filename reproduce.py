@@ -93,6 +93,7 @@ def main():
                 "Choose a separate working directory outside the project root itself"
             )
         for part in (
+            "analysis",
             "cdsl",
             "experiments",
             "results",
@@ -141,6 +142,7 @@ def main():
     if a.action == "tables":
         call("tools/summarize.py", *read_args, "--dest", out / "tables")
         call("tools/selection_tables.py", *read_args, "--tables", out / "tables")
+        call("tools/paired_evidence.py", *read_args, "--dest", out / "tables")
         call(
             "tools/paper_tables.py",
             "--tables",
@@ -316,6 +318,32 @@ def main():
             "--strict-inputs",
         )
         record("full", res)
+        analysis = root / "analysis"
+        call(
+            EX / "heldout_qso.py",
+            "--results",
+            res,
+            "--cache",
+            cache,
+            "--julia",
+            a.julia,
+            "--project",
+            a.project.resolve(),
+            "--workers",
+            str(a.workers),
+            "--field-work",
+            work / "field",
+            "--out",
+            analysis / "heldout_qso.csv",
+        )
+        call(
+            "tools/score_stability.py",
+            "--results",
+            res,
+            "--out",
+            analysis / "score_stability.csv",
+        )
+        call("tools/paired_evidence.py", "--results", res, "--dest", root / "tables")
         call("tools/summarize.py", "--results", res, "--dest", root / "tables")
         call("tools/selection_tables.py", "--results", res, "--tables", root / "tables")
         call(

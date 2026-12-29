@@ -1,0 +1,7 @@
+source,method,error,sd,gain,lower,upper,wins
+supplied,ALP64_refit,10.24,11.4434010928,0,0,0,0
+supplied,CDSL_refit,7.29,8.19646514153,2.95,-0.740125,7.015,32
+supplied,CDSL,1.985,0.41159842724,8.255,5.159875,11.915,50
+centered,ALP64_refit,23.35,9.76431445288,0,0,0,0
+centered,CDSL_refit,14.725,6.8618380503,8.625,5.175,12.085,40
+centered,CDSL,10.235,2.47663056987,13.115,9.69,16.640125,48

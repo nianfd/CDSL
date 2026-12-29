@@ -2,11 +2,11 @@
 
 **Heteroscedastic subspace clustering via reference graphs with an application to compressive recovery**
 
-[Quick start](#quick-start) · [Method](docs/method.md) · [Equations and tests](docs/equations.md) · [Results](docs/results.md) · [Reproduction](docs/reproduction.md) · [Figures](figures/README.md) 
+[Quick start](#quick-start) · [Method](docs/method.md) · [Equations and tests](docs/equations.md) · [Results](docs/results.md) · [Reproduction](docs/reproduction.md) · [Figures](figures/README.md) · 
 
 **Contrast-driven subspace learning (CDSL)** clusters noisy, unlabeled vectors and estimates a basis for each subspace. A sample can be useful for estimating a subspace even when it forms unreliable graph edges. CDSL builds a graph on reliable samples, uses all observations to estimate the subspaces and recovers new signals from linear measurements.
 
-**What changes when only the partitioning step changes?** With identical graph inputs, basis updates and assignment rules, CDSL reduces mean clustering error relative to ALPCAHUS in **40 of 40 unequal-power settings**. The reductions average **4.03 percentage points** under isotropic noise and **3.46 points** under anisotropic noise.
+**What changes when only the partitioning step changes?** With identical graph inputs, basis updates and assignment rules, CDSL reduces mean clustering error relative to ALPCAHUS in **40 of 40 unequal-power settings**. Mean error falls by **1.86 to 6.58 percentage points** across the 40 settings. The reductions average **4.03 points** under isotropic noise and **3.46 points** under anisotropic noise.
 
 [![CDSL pipeline from held-out residuals through reference clustering and subspace fitting to compressive recovery](figures/previews/framework.png)](figures/figs/framework.pdf)
 
@@ -85,6 +85,18 @@ Each profile covers 20 unequal-power settings with 100 trials per setting and si
 
 The ALPCAHUS ensemble uses 128 starts on simulations, 64 on quasars and 32 on Indian Pines. Both quasar protocols use the same draws. CDSL retains all 800 samples in each quasar graph. Indian Pines scores use all 10,249 labeled foreground pixels. [Protocol](docs/protocol.md#measured-spectra) · [Additional metrics and controls](docs/results.md#measured-spectra)
 
+### Assignment of new samples
+
+The table uses only observations omitted from training. The first two columns of results compare the partitions under a common LR-ALPCAH refit. The last column uses the CDSL graph extension. Mean error is shown in percent.
+
+| Test panel | ALPCAHUS + refit | CDSL + refit | CDSL |
+|:---|---:|---:|---:|
+| 400 quasars, supplied | 10.24 | 7.29 | **1.99** |
+| 400 quasars, centered | 23.35 | 14.73 | **10.24** |
+| 7,749 Indian Pines pixels per split | 65.07 | 61.78 | **61.57** |
+
+With the same refit, switching to CDSL partitions reduces mean error by **8.63 points** on centered quasars and **3.29 points** on Indian Pines. The 50 quasar fits share one reserved panel. Estimates use unrounded differences. [Protocol and replay](docs/transfer.md) · [Intervals](tables/quasar_transfer.csv) · [Pixel scores](tables/pines_transfer.csv) · [Residual correction at fixed membership](tables/residual_pairs.csv)
+
 ### Compressive recovery
 
 For a new signal, the decoder averages conditional means over fitted classes and noise levels. Across 12 simulated settings, keeping class covariances separate reduces full-signal mean squared error by **1.2% to 11.4%** relative to pooling them while retaining both noise powers.
@@ -93,6 +105,12 @@ For a new signal, the decoder averages conditional means over fitted classes and
 
 *Fig. 6. Blue bars measure the benefit of retaining classes. Orange bars measure the benefit of retaining noise levels. Heights show absolute error differences.* [Table 5 data](tables/recovery_methods.csv) · [Sensors and controls](docs/compression.md) · [Partition transfer](docs/results.md#what-changes-when-the-partition-changes)
 
+### How the graph separates the classes
+
+The reference graph can connect samples from different classes and still separate them. Of the 3,086 reference partitions certified as exact, 3,012 contain cross-class edges. [Reproduce these counts](docs/method.md#cross-class-edges-in-the-fitted-graph)
+
+ [The equation index](docs/equations.md) connects the fitted metric to the graph partition. With membership fixed, correcting residual variances reduces mean profile error from 0.273 to 0.206 and mean clustering error from 10.15% to 10.02% across 20 anisotropic settings with unequal noise powers. [Paired results](docs/transfer.md) · [Algebraic checks](tests/test_analysis.py)
+
 ## Reproduce the paper
 
 On Linux, [rebuild the tables](docs/reproduction.md#2-recreate-the-tables-from-saved-runs) from the supplied records or [refit all models](docs/reproduction.md#4-repeat-all-fits). Each new run has its own result directory and checksums. The [platform notes](docs/reproduction.md#numerical-differences-across-platforms) describe the small differences observed in fresh fits. To match individual records from the original environments, see the [reference platform split](docs/reproduction.md#reference-platform-split) and [compare all 33 trial files](docs/reproduction.md#compare-every-trial-with-the-archive).
@@ -100,6 +118,7 @@ On Linux, [rebuild the tables](docs/reproduction.md#2-recreate-the-tables-from-s
 | Task | Command or guide |
 |:---|:---|
 | Test the implementation and verify 33 result files | `python reproduce.py test` and `python reproduce.py hashes` |
+| Recompute paired error reductions and test-panel intervals | `python tools/paired_evidence.py` |
 | Rebuild the six LaTeX tables from archived trials | `python reproduce.py tables` → `outputs/paper_tables.txt` |
 | Summarize a fresh full run | `python reproduce.py summary --results outputs/full/results` |
 | Compare regenerated tables and plot data with the release | `python tools/compare_outputs.py` after `tables` and `figdata` |
@@ -108,6 +127,6 @@ On Linux, [rebuild the tables](docs/reproduction.md#2-recreate-the-tables-from-s
 | Rebuild or edit any of the six figures | [MATLAB scripts, FIG, SVG and PDF](figures/README.md) |
 | Repeat the benchmark with the original Julia baselines | [Environment, smoke test and full run](docs/reproduction.md#4-repeat-all-fits) |
 
-[Reference implementation](cdsl) · [Experiment drivers](experiments) · [Reproduction guide](docs/reproduction.md)
+[Reference implementation](cdsl) · [Experiment drivers](experiments) · [Trial records](results) · [Held-out predictions and stability](analysis) · [Derived tables](tables) · [Tests](tests) · [Reproduction guide](docs/reproduction.md)
 
 

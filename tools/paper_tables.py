@@ -270,6 +270,42 @@ Modification & $N_2=6$ & $N_2>6$ & All & $N_2=6$ & $N_2>6$ & All\\
     write("controls_table", tx)
 
 
+def quasar_rows():
+    """Unrounded held-out errors and paired gains on one reserved panel."""
+    panel = read("quasar_transfer").set_index(["source", "method"])
+    methods = {
+        "ALP64_refit": r"ALPCAHUS~\citep{alp} + LR-ALPCAH",
+        "CDSL_refit": "CDSL + LR-ALPCAH",
+        "CDSL": r"\textbf{CDSL (ours)}",
+    }
+    lines = [
+        r"(a) Quasars & \multicolumn{2}{c}{Supplied} & \multicolumn{2}{c}{Centered}\\",
+        r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}",
+        r"Method & CE & Gain [95\% CI] & CE & Gain [95\% CI] \\",
+        r"\midrule",
+    ]
+    for key, title in methods.items():
+        if key == "CDSL":
+            lines.append(r"\midrule")
+        cells = [title]
+        for mode in ("supplied", "centered"):
+            item = panel.loc[(mode, key)]
+            ce = fmt(item.error)
+            best = min(Decimal(fmt(val)) for val in panel.loc[mode].error)
+            cells.append(bold(ce) if Decimal(ce) == best else ce)
+            if key == "ALP64_refit":
+                cells.append("---")
+            else:
+                low = fmt(item.lower)
+                if low.startswith("-"):
+                    low = "$-$" + low[1:]
+                cells.append(
+                    fmt(item.gain) + r" \,[" + low + ", " + fmt(item.upper) + "]"
+                )
+        lines.append(row(cells))
+    return "\n".join(lines) + "\n" + r"\midrule" + "\n"
+
+
 def pines():
     stats = read("field_methods")
     m = stats[(stats["case"] == "pines") & (stats.source == "training_mean")]
@@ -301,11 +337,12 @@ def pines():
     tx = (
         head(
             "pines",
-            r"Indian Pines after subtracting the training mean. Entries give means (standard deviations) over ten splits. CE and mIoU are percentages. Full CE, mIoU and ARI use all foreground pixels. The held-out label permutation is fitted on the training pixels. Bold marks the lowest CE and highest mIoU and ARI.",
+            r"Assignment of new samples. Held-out CE uses the label permutation fitted on training data. (a) The same 400 quasars are held out over 50 training draws. Gains are paired CE reductions from 64-start ALPCAHUS with an LR-ALPCAH refit, in percentage points with 95\% bootstrap intervals. (b) Indian Pines means (standard deviations) over ten splits. Full CE, mIoU and ARI use all foreground pixels, with labels matched on this set for the first two metrics. CE and mIoU are percentages. Bold marks the best value of each metric.",
             5,
             fs="footnotesize",
         )
-        + r"""Method & Full CE & Held-out CE & mIoU & ARI \\
+        + quasar_rows()
+        + r"""(b) Indian Pines & Full CE & Held-out CE & mIoU & ARI \\
 \midrule
 """
         + body(

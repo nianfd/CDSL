@@ -1,0 +1,6 @@
+case,source,reorders,original,mean_ce,min_mean,max_mean,mean_d,max_d,members_changed,size_changed,mean_abs_shift,mean_disagreement,splits
+original,centered,250,8.085,8.085,8.085,8.085,0,0,0,0,0,0,0
+original,supplied,250,1.4625,1.4625,1.4625,1.4625,0,0,0,0,0,0,0
+pines,training_mean,50,61.1123036394,61.2512440238,61.1288906235,61.3181773832,0,0,0,0,0.187725631769,1.28636940189,0
+quartiles,centered,250,22.5175,22.984,22.7725,23.46,0,0,25,25,1.1185,3.6415,57
+quartiles,supplied,250,17.4025,17.619,16.615,18.905,0,0,35,35,2.2325,3.2135,55
