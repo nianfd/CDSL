@@ -1,0 +1,14 @@
+# Attribution and upstream material
+
+The [MIT license](LICENSE) covers this project's original software. The copyright notices include earlier titles of the authors' implementation. They identify the source of reused code.
+
+## Comparisons and data
+
+* J. Salazar Cavazos, J. A. Fessler and L. Balzano, [ALPCAHUS](https://doi.org/10.1109/TSP.2026.3729726), IEEE Transactions on Signal Processing, 2026. The [pinned upstream repository](https://github.com/javiersc1/ALPCAHUS/tree/a52bb8db2d091a0de7b7d0b2884858ecee86efa3) supplies the original Julia clustering routines, quasar spectra, Indian Pines array and mask. The experiment drivers load the unmodified Julia sources after verifying their hashes. Underlying low-rank estimator — [ALPCAH](https://doi.org/10.1109/TSP.2025.3537867), 2025.
+* The two public spectral inputs retain the terms of their providers. See the [Sloan Digital Sky Survey quasar catalog](https://doi.org/10.3847/1538-4365/aba623), the [Indian Pines data record](https://doi.org/10.4231/R7RX991C) and the upstream data directories for provenance. The input download step uses the authors' processed versions. The archive contains predictions and derived plotting data. In particular, [the map data for Fig. 5](figures/matlab/data/pines_runs.csv) encode the reference labels and the three fitted partitions as horizontal runs. The reference map is derived from [the benchmark label file](https://github.com/javiersc1/ALPCAHUS/blob/a52bb8db2d091a0de7b7d0b2884858ecee86efa3/indian_pines/truth.mat). See also the [Purdue data record and citation](https://purr.purdue.edu/publications/1947/1). The source spectra and original Julia files are fetched into a local cache.
+* [TSC](https://doi.org/10.1109/TIT.2015.2472520) and [A-DSSC](https://arxiv.org/abs/2011.14859v2) are implemented in Python for this study. The A-DSSC implementation follows the sequential, zero-diagonal quadratic model in the [authors' reference](https://github.com/cptq/SubspaceClusteringJulia/tree/314aba7da1c4ec1022b81ed744af8191dd8d2136) and the parameter conventions of the ALPCAHUS benchmark. See [protocol details](docs/protocol.md) for the normalization and solver choices.
+* The graph uses quadratically regularized transport. Related constructions are described by [Blondel et al.](https://proceedings.mlr.press/v84/blondel18a.html) and [Zhang et al.](https://www.jmlr.org/papers/v27/23-1079.html). Residual variance correction builds on [Rao](https://doi.org/10.1080/01621459.1970.10481070) and [the Hadamard estimator](https://arxiv.org/abs/1807.00347v2).
+
+## Fonts and dependencies
+
+The bundled STIX font files are covered by their [font license](figures/matlab/fonts/LICENSE_STIX). The MATLAB exporter uses the included font metrics and embeds the typefaces in the vector outputs. Python and Julia dependencies are installed from their respective package registries and retain their own licenses. MATLAB is supplied separately by MathWorks.

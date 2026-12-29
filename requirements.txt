@@ -1,0 +1,14 @@
+# Analysis environments on x86-64: Linux CPython 3.11.7, Windows CPython 3.11.16.
+# Install the project itself with 'python -m pip install --no-deps -e .'.
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.2.2
+threadpoolctl==3.6.0
+joblib==1.2.0
+pandas==2.1.4
+h5py==3.9.0
+python-dateutil==2.8.2
+pytz==2023.3.post1
+tzdata==2023.3
+six==1.16.0
+

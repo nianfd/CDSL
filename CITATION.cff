@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this research software and the accompanying manuscript when using this archive."
+title: "CDSL — Heteroscedastic subspace clustering via reference graphs with an application to compressive recovery"
+type: software
+version: 1.0.0
+authors:
+  - name: "The CDSL authors"
+license: MIT
+keywords:
+  - subspace clustering
+  - heteroscedastic noise
+  - spectral clustering
+  - hyperspectral data
+  - compressive recovery
+abstract: "Reference implementation of contrast-driven subspace learning, with paired clustering results for the ALPCAHUS benchmark and recovery of independent signals from compressed readings."

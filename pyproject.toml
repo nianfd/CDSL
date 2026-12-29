@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdsl-subspaces"
+version = "1.0.0"
+description = "Heteroscedastic subspace clustering via reference graphs with an application to compressive recovery"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "The CDSL authors"}]
+dependencies = [
+    "numpy>=1.26.4",
+    "scipy>=1.11",
+    "scikit-learn>=1.2.2",
+    "threadpoolctl>=3.1"
+]
+
+[project.optional-dependencies]
+experiments = ["h5py>=3.9.0","pandas>=2.1.4"]
+
+[tool.setuptools]
+packages = ["cdsl"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/*.py" = ["E402"]
+"tools/*.py" = ["E402"]
+"tests/*.py" = ["E402"]
+
